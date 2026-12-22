@@ -24,14 +24,16 @@ The chatbot talks to the user, finds out what they need, and then recommends the
 
 | File | What it is |
 | --- | --- |
-| `ShopAssistAI.ipynb` | The full chatbot: prompts, product mapping, scoring and chat loop |
+| `app.py` | The Streamlit web app (chat screen and laptop cards) |
+| `shopassist.py` | The chatbot logic used by the app: prompts, product mapping, scoring |
+| `ShopAssistAI.ipynb` | The first version of the chatbot, step by step in a notebook |
 | `laptop_data.csv` | The product dataset (20 laptops with specifications and descriptions) |
 | `docs/system_design.png` | The system design diagram |
 | `requirements.txt` | Python packages |
 
 ## Tech stack
 
-Python | pandas | LLM (Groq API, model `openai/gpt-oss-120b`) | Prompt engineering | Jupyter Notebook
+Python | Streamlit | pandas | LLM (Groq API, model `openai/gpt-oss-120b`) | Prompt engineering | Jupyter Notebook
 
 ## How to run
 
@@ -50,4 +52,16 @@ setx GROQ_API_KEY "your-key-here"        # Windows
 
 If the variable is not set, the notebook asks for the key when you run it. The key is never saved in the code.
 
-3. Open `ShopAssistAI.ipynb` and run the cells from top to bottom. The last cells start the chatbot with `run_shopassist()`.
+3. Start the web app:
+
+```bash
+streamlit run app.py
+```
+
+Open the link that Streamlit shows (usually http://localhost:8501). You can also paste your Groq key in the sidebar instead of setting the variable.
+
+The first time you start the app, it asks the LLM to rate each of the 20 laptops once, and saves the result in `laptop_features.json`. After that, the app starts fast and uses fewer API calls.
+
+### Use the notebook instead
+
+Open `ShopAssistAI.ipynb` and run the cells from top to bottom. The last cells start the chatbot in the notebook with `run_shopassist()`.
